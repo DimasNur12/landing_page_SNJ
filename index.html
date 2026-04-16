@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentra Niaga Jaya - Supplier Barang Serba Ada Bandung | B2B</title>
+    <meta name="description" content="Supplier barang clearance marketplace di Bandung. Harga grosir, stok lengkap, cocok untuk toko & reseller. Kunjungi gudang kami di Cileunyi-Cibiru!">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        snj: {
+                            navy: '#1B3A6B',
+                            orange: '#F97316',
+                            gold: '#FBBF24',
+                            light: '#F5F7FA'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'fade-in-right': 'fadeInRight 0.8s ease-out 0.2s backwards',
+                        'pulse-slow': 'pulse 2s infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        fadeInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F97316;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B3A6B;
+        }
+        
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* FAQ Accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+        }
+        
+        /* Hover Card Effect */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(27, 58, 107, 0.15);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-700 antialiased overflow-x-hidden">
+    
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" class="h-12 w-auto">
+                        <defs>
+                            <linearGradient id="arrowGradient1" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#F97316"/>
+                                <stop offset="100%" style="stop-color:#FBBF24"/>
+                            </linearGradient>
+                        </defs>
+                        <text x="10" y="55" font-family="Poppins, Arial" font-size="45" font-weight="700" fill="#1B3A6B">SNJ</text>
+                        <path d="M 25 55 L 175 20 L 175 35 L 45 65 Z" fill="url(#arrowGradient1)"/>
+                    </svg>
+                    <span class="font-heading font-bold text-2xl text-snj-navy hidden sm:block">
+                        Sentra <span class="text-snj-orange">Niaga</span> Jaya
+                    </span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="font-heading font-medium text-gray-700 hover:text-snj-orange transition-colors relative group">
+                        Tentang
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-snj-orange transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#products" class="font-heading font-medium text-gray-700 hover:text-snj-orange transition-colors relative group">
+                        Produk
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-snj-orange transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#how-to-buy" class="font-heading font-medium text-gray-700 hover:text-snj-orange transition-colors relative group">
+                        Cara Beli
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-snj-orange transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="font-heading font-medium text-gray-700 hover:text-snj-orange transition-colors relative group">
+                        Testimoni
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-snj-orange transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#faq" class="font-heading font-medium text-gray-700 hover:text-snj-orange transition-colors relative group">
+                        FAQ
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-snj-orange transition-all group-hover:w-full"></span>
+                    </a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <a href="https://wa.me/6285724043780?text=Halo%20Sentra%20Niaga%20Jaya,%20saya%20tertarik%20dengan%20produknya" 
+                   class="hidden md:inline-flex items-center gap-2 bg-snj-orange text-white font-heading font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Hubungi Kami</span>
+                </a>
+                
+                <!-- Mobile Toggle -->
+                <button id="mobileToggle" class="lg:hidden flex flex-col gap-1.5 p-2 cursor-pointer">
+                    <span class="w-6 h-0.75 bg-snj-navy rounded transition-all"></span>
+                    <span class="w-6 h-0.75 bg-snj-navy rounded transition-all"></span>
+                    <span class="w-6 h-0.75 bg-snj-navy rounded transition-all"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-20 left-0 w-full h-screen bg-white shadow-lg lg:hidden z-40">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#about" class="mobile-link font-heading font-medium text-gray-700 hover:text-snj-orange py-3 border-b border-gray-100">Tentang</a>
+                <a href="#products" class="mobile-link font-heading font-medium text-gray-700 hover:text-snj-orange py-3 border-b border-gray-100">Produk</a>
+                <a href="#how-to-buy" class="mobile-link font-heading font-medium text-gray-700 hover:text-snj-orange py-3 border-b border-gray-100">Cara Beli</a>
+                <a href="#testimonials" class="mobile-link font-heading font-medium text-gray-700 hover:text-snj-orange py-3 border-b border-gray-100">Testimoni</a>
+                <a href="#faq" class="mobile-link font-heading font-medium text-gray-700 hover:text-snj-orange py-3 border-b border-gray-100">FAQ</a>
+                <a href="https://wa.me/6281234567890?text=Halo%20Sentra%20Niaga%20Jaya,%20saya%20tertarik%20dengan%20produknya" 
+                   class="mobile-link inline-flex items-center justify-center gap-2 bg-snj-orange text-white font-heading font-semibold px-6 py-4 rounded-lg shadow-lg mt-4"
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Hubungi Kami</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-snj-light to-white relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-l from-snj-orange/5 to-transparent transform rotate-12 pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="animate-fade-in-up">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-orange-100 text-snj-orange px-4 py-2 rounded-full font-heading font-semibold text-sm mb-6">
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <span>Supplier Terpercaya di Bandung</span>
+                    </div>
+                    
+                    <!-- Headline -->
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-snj-navy leading-tight mb-6">
+                        Supplier Barang <span class="gradient-text">Serba Ada</span> untuk Toko & Reseller
+                    </h1>
+                    
+                    <!-- Subtitle -->
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Sentra Niaga Jaya menyediakan produk clearance marketplace (retur, gagal COD, overstock) 
+                        dengan harga grosir. Cocok untuk toko, reseller, dan pedagang yang ingin margin lebih besar.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <a href="https://wa.me/6285724043780?text=Halo%20Sentra%20Niaga%20Jaya,%20saya%20tertarik%20dengan%20produknya" 
+                           class="inline-flex items-center gap-2 bg-green-500 text-white font-heading font-semibold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 hover:bg-green-600"
+                           target="_blank">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            <span>Chat WhatsApp</span>
+                        </a>
+                        <a href="#map" 
+                           class="inline-flex items-center gap-2 bg-transparent text-snj-navy font-heading font-semibold px-8 py-4 rounded-lg border-2 border-snj-navy hover:bg-snj-navy hover:text-white transition-all">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lihat Gudang</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap gap-6">
+                        <div class="flex items-center gap-2 text-gray-700 font-medium">
+                            <i class="fas fa-check-circle text-green-500 text-lg"></i>
+                            <span>Stok Update Mingguan</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700 font-medium">
+                            <i class="fas fa-check-circle text-green-500 text-lg"></i>
+                            <span>Bisa Cek Langsung</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700 font-medium">
+                            <i class="fas fa-check-circle text-green-500 text-lg"></i>
+                            <span>Harga Di Bawah Pasar</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700 font-medium">
+                            <i class="fas fa-check-circle text-green-500 text-lg"></i>
+                            <span>68% Repeat Order</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="relative animate-fade-in-right">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/181a8e76d-ea99-4d83-a1a4-7b07a83f28e1.png" 
+                             alt="Gudang Sentra Niaga Jaya Bandung" 
+                             class="w-full h-80 md:h-96 lg:h-[450px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-snj-navy/20 to-transparent"></div>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 gradient-bg rounded-2xl opacity-20 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Value Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-snj-navy mb-4">Kenapa Pilih Sentra Niaga Jaya?</h2>
+                <p class="text-lg text-gray-600">Kami bukan sekadar supplier. Kami partner bisnis Anda untuk berkembang bersama.</p>
+            </div>
+            
+            <!-- Value Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 text-center hover-card hover:border-snj-orange animate-on-scroll">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tags text-4xl text-snj-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-snj-navy mb-3">Harga Kompetitif</h3>
+                    <p class="text-gray-600 leading-relaxed">Dapatkan produk dengan harga 30-50% di bawah harga pasar. Margin lebih besar, usaha lebih berkembang.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 text-center hover-card hover:border-snj-orange animate-on-scroll">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-boxes text-4xl text-snj-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-snj-navy mb-3">Stok Lengkap & Update</h3>
+                    <p class="text-gray-600 leading-relaxed">Produk palugada dari berbagai kategori. Stok update mingguan, selalu ada barang baru untuk dijual.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 text-center hover-card hover:border-snj-orange animate-on-scroll">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-4xl text-snj-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-snj-navy mb-3">Transparan & Terpercaya</h3>
+                    <p class="text-gray-600 leading-relaxed">Bisa cek langsung ke gudang. Lihat, pilih, dan pastikan sendiri kualitas barang sebelum beli.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-snj-light">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-snj-navy mb-4">Kategori Produk</h2>
+                <p class="text-lg text-gray-600">Produk serba ada untuk berbagai kebutuhan usaha Anda</p>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/1ce3daa49-a94d-4e5f-82b1-11a96fb9fc1a.png" 
+                             alt="Perabot Rumah Tangga" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-home text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Rumah Tangga</h3>
+                        <p class="text-gray-600 text-sm">Alat dapur, dekorasi, storage, dan berbagai perabot rumah</p>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/164d6c9ce-9583-4928-befe-b2d86fef6a7a.png" 
+                             alt="Elektronik Kecil" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-plug text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Elektronik</h3>
+                        <p class="text-gray-600 text-sm">Aksesoris gadget, lampu, charger, dan elektronik kecil</p>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/1ce3daa49-a94d-4e5f-82b1-11a96fb9fc1a.png" 
+                             alt="Fashion Dewasa & Anak" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-tshirt text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Fashion</h3>
+                        <p class="text-gray-600 text-sm">Pakaian dewasa & anak, berbagai model dan ukuran</p>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/1ce3daa49-a94d-4e5f-82b1-11a96fb9fc1a.png" 
+                             alt="Baby Stuff" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-baby text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Baby Stuff</h3>
+                        <p class="text-gray-600 text-sm">Perlengkapan bayi & anak, lengkap dan berkualitas</p>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/164d6c9ce-9583-4928-befe-b2d86fef6a7a.png" 
+                             alt="Liquid Products" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-pump-soap text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Liquid</h3>
+                        <p class="text-gray-600 text-sm">Sabun, shampoo, pembersih, dan produk cair lainnya</p>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover-card animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/164d6c9ce-9583-4928-befe-b2d86fef6a7a.png" 
+                             alt="Produk Lainnya" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 bg-snj-navy/10 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-gifts text-2xl text-snj-navy"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snj-navy mb-2">Dan Lainnya</h3>
+                        <p class="text-gray-600 text-sm">Produk selalu update! Hubungi kami untuk info terbaru</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section id="how-to-buy" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-snj-navy mb-4">Cara Mudah Mulai Kerjasama</h2>
+                <p class="text-lg text-gray-600">4 langkah sederhana untuk mulai bisnis bersama kami</p>
+            </div>
+            
+            <!-- Steps -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connection Line (Desktop) -->
+                <div class="hidden lg:block absolute top-10 left-0 right-0 h-1 bg-gradient-to-r from-snj-orange to-snj-gold transform -translate-y-1/2 z-0"></div>
+                
+                <!-- Step 1 -->
+                <div class="relative z-10 text-center animate-on-scroll">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-snj-navy mb-3">Hubungi Kami</h3>
+                    <p class="text-gray-600 text-sm">Chat WhatsApp untuk tanya stok, harga, dan sistem pembelian</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative z-10 text-center animate-on-scroll">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-snj-navy mb-3">Kunjungi Gudang</h3>
+                    <p class="text-gray-600 text-sm">Cek langsung stok, lihat kualitas barang, diskusi harga</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative z-10 text-center animate-on-scroll">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-snj-navy mb-3">Pilih & Negosiasi</h3>
+                    <p class="text-gray-600 text-sm">Tentukan kategori/jumlah barang. Sistem borongan atau by kilo</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="relative z-10 text-center animate-on-scroll">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-snj-navy mb-3">Bayar & Ambil</h3>
+                    <p class="text-gray-600 text-sm">Ambil langsung atau kirim via ekspedisi. Siap dijual!</p>
+                </div>
+            </div>
+            
+            <!-- Info Box -->
+            <div class="mt-16 bg-gradient-to-br from-orange-50 to-yellow-50 border-2 border-snj-orange rounded-2xl p-8 animate-on-scroll">
+                <h3 class="text-xl font-bold text-snj-navy mb-6 flex items-center gap-3">
+                    <i class="fas fa-info-circle text-snj-orange text-2xl"></i>
+                    Penting untuk Diketahui
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl mt-1 flex-shrink-0"></i>
+                        <span class="text-gray-700 font-medium">Khusus B2B (toko/reseller/pedagang)</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl mt-1 flex-shrink-0"></i>
+                        <span class="text-gray-700 font-medium">Tidak melayani pembelian satuan</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl mt-1 flex-shrink-0"></i>
+                        <span class="text-gray-700 font-medium">Minimal pembelian: Flexible (diskusikan via WA)</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl mt-1 flex-shrink-0"></i>
+                        <span class="text-gray-700 font-medium">Pengiriman: JNE/J&T/GoSend atau ambil langsung</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-snj-navy">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Mereka Sudah Sukses Bersama Kami</h2>
+                <p class="text-lg text-white/80">Dengar langsung dari para pelaku usaha yang telah bekerjasama dengan kami</p>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl p-8 relative animate-on-scroll">
+                    <div class="absolute top-6 right-8 text-6xl text-snj-orange opacity-20 font-serif">"</div>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6 leading-relaxed">"Awalnya coba-coba order 10kg, ternyata barangnya bagus-bagus. Sekarang udah rutin order 50kg/bulan. Untung bersih naik 40%!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl">D</div>
+                        <div>
+                            <h4 class="font-bold text-snj-navy">Kak Dinda</h4>
+                            <p class="text-sm text-gray-500">Owner Thrift Shop, Bandung</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl p-8 relative animate-on-scroll">
+                    <div class="absolute top-6 right-8 text-6xl text-snj-orange opacity-20 font-serif">"</div>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6 leading-relaxed">"Supplier terpercaya. Stok update terus, bisa cek langsung ke gudang. Recommended buat yang mau mulai jualan!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl">B</div>
+                        <div>
+                            <h4 class="font-bold text-snj-navy">Pak Budi</h4>
+                            <p class="text-sm text-gray-500">Toko Kelontong, Cileunyi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl p-8 relative animate-on-scroll">
+                    <div class="absolute top-6 right-8 text-6xl text-snj-orange opacity-20 font-serif">"</div>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                        <i class="fas fa-star text-snj-gold"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6 leading-relaxed">"Harga di bawah pasar, margin aman. Yang paling suka bisa nego langsung dan barang bisa dicek dulu."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl">R</div>
+                        <div>
+                            <h4 class="font-bold text-snj-navy">Mas Rizky</h4>
+                            <p class="text-sm text-gray-500">Reseller Online, Cibiru</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-white/10">
+                <div class="text-center animate-on-scroll">
+                    <div class="stat-number text-4xl md:text-5xl font-bold text-snj-orange mb-2" data-target="100">0</div>
+                    <div class="text-white/80 text-sm">Toko & Reseller Aktif</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="stat-number text-4xl md:text-5xl font-bold text-snj-orange mb-2" data-target="500">0</div>
+                    <div class="text-white/80 text-sm">Transaksi Selesai</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="stat-number text-4xl md:text-5xl font-bold text-snj-orange mb-2" data-target="68">0</div>
+                    <div class="text-white/80 text-sm">% Repeat Order</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="stat-number text-4xl md:text-5xl font-bold text-snj-orange mb-2" data-target="5">0</div>
+                    <div class="text-white/80 text-sm">Rating Kepuasan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-snj-navy mb-4">Galeri Gudang Kami</h2>
+                <p class="text-lg text-gray-600">Transparan, rapi, dan siap melayani Anda!</p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="relative rounded-2xl overflow-hidden h-64 md:h-80 group animate-on-scroll">
+                    <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/181a8e76d-ea99-4d83-a1a4-7b07a83f28e1.png" 
+                         alt="Tampilan Depan Gudang" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-snj-navy/90 to-transparent flex items-end p-6">
+                        <h4 class="text-white font-semibold flex items-center gap-2">
+                            <i class="fas fa-warehouse"></i> Tampilan Depan Gudang
+                        </h4>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden h-64 md:h-80 group animate-on-scroll">
+                    <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/164d6c9ce-9583-4928-befe-b2d86fef6a7a.png" 
+                         alt="Rak Produk Terorganisir" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-snj-navy/90 to-transparent flex items-end p-6">
+                        <h4 class="text-white font-semibold flex items-center gap-2">
+                            <i class="fas fa-boxes"></i> Rak Produk Terorganisir
+                        </h4>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden h-64 md:h-80 group animate-on-scroll">
+                    <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/1ce3daa49-a94d-4e5f-82b1-11a96fb9fc1a.png" 
+                         alt="Produk Berbagai Kategori" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-snj-navy/90 to-transparent flex items-end p-6">
+                        <h4 class="text-white font-semibold flex items-center gap-2">
+                            <i class="fas fa-tags"></i> Produk Berbagai Kategori
+                        </h4>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden h-64 md:h-80 group animate-on-scroll">
+                    <img src="https://image.qwenlm.ai/public_source/9570b9d0-6083-4865-a204-5e22f0de2eb8/164d6c9ce-9583-4928-befe-b2d86fef6a7a.png" 
+                         alt="Area Packing & Pengiriman" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-snj-navy/90 to-transparent flex items-end p-6">
+                        <h4 class="text-white font-semibold flex items-center gap-2">
+                            <i class="fas fa-shipping-fast"></i> Area Packing & Pengiriman
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-snj-light">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-snj-navy mb-4">Pertanyaan yang Sering Diajukan</h2>
+                <p class="text-lg text-gray-600">Temukan jawaban untuk pertanyaan umum seputar produk dan layanan kami</p>
+            </div>
+            
+            <!-- FAQ Container -->
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Apakah bisa beli satuan?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Maaf, kami khusus B2B (toko/reseller). Tidak melayani pembelian satuan untuk menjaga harga tetap kompetitif bagi partner bisnis kami.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Berapa minimal pembelian?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Minimal pembelian flexible. Silakan chat WhatsApp untuk diskusi lebih lanjut. Kami menyesuaikan dengan kebutuhan usaha Anda.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Apakah bisa kirim ke luar kota?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Bisa! Kami kirim via JNE/J&T/ekspedisi pilihan Anda. Biaya pengiriman ditanggung pembeli atau bisa nego untuk order besar.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Apakah barang bisa dicek dulu?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Sangat bisa! Kami sarankan kunjungi gudang untuk cek langsung. Transparansi adalah prioritas kami untuk membangun kepercayaan jangka panjang.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Bagaimana sistem pembayaran?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Transfer bank atau COD (ambil langsung ke gudang). Untuk partner rutin, tersedia opsi termin setelah ada kepercayaan.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 6 -->
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item animate-on-scroll">
+                    <button class="faq-question w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                        <span class="font-heading font-semibold text-snj-navy">Kapan stok update?</span>
+                        <i class="fas fa-chevron-down text-snj-orange transition-transform faq-icon"></i>
+                    </button>
+                    <div class="faq-answer bg-gray-50">
+                        <p class="px-6 py-5 text-gray-600">Stok update setiap minggu. Follow WhatsApp Status atau Instagram kami untuk info produk terbaru dan promo spesial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="py-0">
+        <div class="w-full h-96 md:h-[500px]">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31686.34567890123!2d107.7019!3d-6.9634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e3a1b1c1d1e1%3A0x1a2b3c4d5e6f7g8h!2sCileunyi%2C%20Bandung%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1234567890123!5m2!1sen!2sid" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-full"></iframe>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-snj-light">
+        <div class="container mx-auto px-4">
+            <div class="gradient-bg rounded-3xl p-12 md:p-16 text-center relative overflow-hidden animate-on-scroll">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 right-0 w-1/3 h-full bg-white/10 transform rotate-12 pointer-events-none"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 relative z-10">Siap Mulai atau Kembangkan Usaha Anda?</h2>
+                <p class="text-lg text-white/90 mb-8 max-w-2xl mx-auto relative z-10">Jangan tunggu lama. Stok selalu berganti. Hubungi kami sekarang dan dapatkan penawaran spesial untuk pembelian pertama!</p>
+                <a href="https://wa.me/6285724043780?text=Halo%20Sentra%20Niaga%20Jaya,%20saya%20tertarik%20untuk%20kerjasama" 
+                   class="inline-flex items-center gap-2 bg-white text-snj-orange font-heading font-semibold px-10 py-5 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 relative z-10"
+                   target="_blank">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span>Chat WhatsApp Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-snj-navy text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" class="h-10 w-auto">
+                            <defs>
+                                <linearGradient id="arrowGradient2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#F97316"/>
+                                    <stop offset="100%" style="stop-color:#FBBF24"/>
+                                </linearGradient>
+                            </defs>
+                            <text x="10" y="55" font-family="Poppins, Arial" font-size="45" font-weight="700" fill="#FFFFFF">SNJ</text>
+                            <path d="M 25 55 L 175 20 L 175 35 L 45 65 Z" fill="url(#arrowGradient2)"/>
+                        </svg>
+                        <span class="font-heading font-bold text-xl">Sentra <span class="text-snj-orange">Niaga</span> Jaya</span>
+                    </a>
+                    <p class="text-white/70 text-sm leading-relaxed mb-6">Supplier barang serba ada (palugada) yang menyediakan berbagai produk dari hasil clearance marketplace. Partner terpercaya untuk usaha Anda.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-snj-orange transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-snj-orange transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-snj-orange transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Navigasi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Beranda</a></li>
+                        <li><a href="#about" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Tentang</a></li>
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Produk</a></li>
+                        <li><a href="#how-to-buy" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Cara Beli</a></li>
+                        <li><a href="#testimonials" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Testimoni</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Kategori</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Rumah Tangga</a></li>
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Elektronik</a></li>
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Fashion</a></li>
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Baby Stuff</a></li>
+                        <li><a href="#products" class="text-white/70 hover:text-snj-orange transition-colors text-sm">Liquid</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Kontak</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-white/70 text-sm">
+                            <i class="fas fa-map-marker-alt text-snj-orange mt-1"></i>
+                            <span>Cileunyi – Cibiru, Bandung</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-white/70 text-sm">
+                            <i class="fas fa-phone text-snj-orange mt-1"></i>
+                            <span>085724043780</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-white/70 text-sm">
+                            <i class="fas fa-clock text-snj-orange mt-1"></i>
+                            <span>Sen-Jum: 09.00-17.00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom -->
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-white/50 text-sm">&copy; 2025 Sentra Niaga Jaya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/6285724043780?text=Halo%20Sentra%20Niaga%20Jaya,%20saya%20tertarik%20dengan%20produknya" 
+       class="fixed bottom-6 right-6 w-14 h-14 md:w-16 md:h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-lg hover:shadow-xl transition-all hover:scale-110 z-50 animate-pulse-slow"
+       target="_blank"
+       aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // ========================================
+        // MOBILE MENU TOGGLE
+        // ========================================
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // ========================================
+        // HEADER SCROLL EFFECT
+        // ========================================
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // ========================================
+        // SCROLL ANIMATION
+        // ========================================
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        animateElements.forEach(el => observer.observe(el));
+
+        // ========================================
+        // FAQ ACCORDION
+        // ========================================
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ========================================
+        // COUNTER ANIMATION
+        // ========================================
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let counterAnimated = false;
+
+        const animateCounter = (el) => {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    const suffix = el.getAttribute('data-target') === '68' ? '%' : (el.getAttribute('data-target') === '5' ? '.0' : '+');
+                    el.textContent = Math.floor(current) + suffix;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    const suffix = el.getAttribute('data-target') === '68' ? '%' : (el.getAttribute('data-target') === '5' ? '.0' : '+');
+                    el.textContent = target + suffix;
+                }
+            };
+
+            updateCounter();
+        };
+
+        const statsSection = document.querySelector('#testimonials .grid-cols-2');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterAnimated) {
+                    counterAnimated = true;
+                    statNumbers.forEach(num => animateCounter(num));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // ========================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const headerHeight = header.offsetHeight;
+                        const targetPosition = target.offsetTop - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ========================================
+        // CONSOLE WELCOME MESSAGE
+        // ========================================
+        console.log('%c🚀 Sentra Niaga Jaya', 'font-size: 24px; font-weight: bold; color: #F97316;');
+        console.log('%cSupplier Barang Serba Ada - Bandung', 'font-size: 14px; color: #1B3A6B;');
+        console.log('%cBuilt with Tailwind CSS & ❤️ for Indonesian UMKM', 'font-size: 12px; color: #6B7280;');
+    </script>
+</body>
+</html>
+
